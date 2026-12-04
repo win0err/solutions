@@ -30,24 +30,26 @@ def solve_1(field: Field):
 def solve_2(field: Field):
     points = {(x, y) for y, cols in field.items() for x in cols}
 
-    squares = set()
+    squares = 0
 
     for a, b in combinations(sorted(points), 2):
         ax, ay = a
         bx, by = b
 
-        vec = bx - ax, by - ay
-        xv, yv = vec
+        # vector
+        vx, vy = bx - ax, by - ay
 
-        # 90 deg: (x,y) -> (−y,x), −90 deg: (x,y) -> (y,−x)
-        for v in (-yv, xv), (yv, -xv):
-            c = ax + v[0], ay + v[1]
-            d = bx + v[0], by + v[1]
+        # 90 deg: (x,y) -> (−y,x), rotated vector
+        vrx, vry = -vy, vx
 
-            if c in points and d in points:
-                squares.add(tuple(sorted((a, b, c, d))))
+        c = ax + vrx, ay + vry
+        d = bx + vrx, by + vry
 
-    return len(squares)
+        if c in points and d in points:
+            squares += 1
+
+    # each square is counted twice: once from each side at a shared corner
+    return squares // 2
 
 
 if __name__ == '__main__':
