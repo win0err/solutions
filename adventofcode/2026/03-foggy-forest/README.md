@@ -1,1 +1,1 @@
-# [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2)
+# [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3)
